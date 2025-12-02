@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>biya collection — Clothes Shop</title>
+  <meta name="description" content="Simple clothes website using only HTML & CSS." />
+  <style>
+    /* Simple, minimal CSS — basic comments as requested */
+    :root{
+      --bg: #fff8f6; /* soft pastel */
+      --card: #ffffff;
+      --accent: #ff7aa2; /* friendly accent */
+      --muted: #6b6b6b;
+      --shadow: 0 6px 18px rgba(17,17,17,0.06);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:#111;line-height:1.45}
+
+    /* header / navbar */
+    header{position:sticky;top:0;background:linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.9));backdrop-filter: blur(4px);border-bottom:1px solid rgba(0,0,0,0.04)}
+    .container{max-width:1000px;margin:0 auto;padding:18px}
+    nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700}
+    .brand .logo{width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,#ffd8e0,#ffe9f4);display:flex;align-items:center;justify-content:center;font-weight:800;color:#7a1f3a}
+    .nav-links{display:flex;gap:14px}
+    .nav-links a{color:var(--muted);text-decoration:none;padding:8px;border-radius:8px;font-weight:600}
+    .nav-links a:hover{color:var(--accent)}
+
+    /* hero */
+    .hero{padding:48px 0;display:flex;gap:30px;align-items:center}
+    .hero-left{flex:1}
+    .headline{font-size:28px;margin:0 0 8px}
+    .sub{color:var(--muted);margin:0 0 18px}
+    .cta{display:inline-block;padding:10px 16px;border-radius:10px;background:var(--accent);color:white;text-decoration:none;font-weight:700}
+    .hero-right{width:320px}
+    .hero-card{background:var(--card);padding:18px;border-radius:12px;box-shadow:var(--shadow)}
+
+    /* Products section */
+    .products{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;margin-top:18px}
+    .product{background:var(--card);border-radius:10px;padding:12px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+    .prod-img{height:160px;border-radius:8px;background:linear-gradient(180deg,#fff,#f6f6f6);display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700}
+    .prod-name{font-weight:700}
+    .prod-price{color:var(--accent);font-weight:800}
+
+    /* Table */
+    table{width:100%;border-collapse:collapse;background:var(--card);border-radius:8px;overflow:hidden;box-shadow:var(--shadow)}
+    thead{background:#fff0f6}
+    th,td{padding:10px;text-align:left;border-bottom:1px solid rgba(0,0,0,0.04)}
+
+    /* About + Contact */
+    section{padding:28px 0}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+
+    /* Form */
+    form{background:var(--card);padding:16px;border-radius:10px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+    label{font-size:14px;color:var(--muted)}
+    input[type="text"],input[type="email"],select,textarea{padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.08);font-size:14px}
+    .radio-row{display:flex;gap:12px;align-items:center}
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;background:var(--accent);color:white;font-weight:700;text-decoration:none;border:none;cursor:pointer}
+
+    footer{padding:22px 0;color:var(--muted);font-size:14px}
+
+    /* responsive */
+    @media (max-width:760px){.hero{flex-direction:column}.hero-right{width:100%}.grid-2{grid-template-columns:1fr}.nav-links{display:none}}
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand">
+          <div class="logo">ST</div>
+          <div>
+            <div style="font-size:16px">Biya collection</div>
+            <div style="font-size:12px;color:var(--muted)">Comfortable • Simple • Stylish</div>
+          </div>
+        </div>
+        <div class="nav-links">
+          <a href="#home">Home</a>
+          <a href="#shop">Shop</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section id="home" class="hero">
+      <div class="hero-left">
+        <h1 class="headline">Fresh, comfy clothes for everyday 🌤️</h1>
+        <p class="sub">Simple designs, soft materials — curated small collection for people who love comfort and color.</p>
+        <a class="cta" href="#shop">Shop Now</a>
+      </div>
+      <div class="hero-right">
+        <div class="hero-card">
+          <strong>Deal of the day</strong>
+          <p style="margin:8px 0 12px;color:var(--muted)">Pink linen shirt — limited stock</p>
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <div>
+              <div style="font-size:18px;font-weight:800;color:var(--accent)">$24.00</div>
+              <div style="font-size:12px;color:var(--muted)">Free shipping over $50</div>
+            </div>
+            <div style="font-size:12px;color:var(--muted);font-weight:700">⭐ 4.6</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="shop">
+      <h2 style="margin:0 0 12px">Shop — Our Clothes</h2>
+      <p style="margin:0 0 12px;color:var(--muted)">Browse a small collection. Click product names to read details (no JavaScript — simple links).</p>
+
+      <div class="products">
+        <article class="product">
+          <div class="prod-img">Shirt</div>
+          <div class="prod-name">Pink Linen Shirt</div>
+          <div class="prod-price">$24.00</div>
+          <div style="font-size:13px;color:var(--muted)">100% linen, breathable for summer.</div>
+          <a href="#contact" class="btn">Ask about size</a>
+        </article>
+
+        <article class="product">
+          <div class="prod-img">Dress</div>
+          <div class="prod-name">Pastel Summer Dress</div>
+          <div class="prod-price">$38.00</div>
+          <div style="font-size:13px;color:var(--muted)">Light cotton, one-size and fitted variants.</div>
+          <a href="#contact" class="btn">Ask about fit</a>
+        </article>
+
+        <article class="product">
+          <div class="prod-img">Tee</div>
+          <div class="prod-name">Comfy Tee</div>
+          <div class="prod-price">$16.00</div>
+          <div style="font-size:13px;color:var(--muted)">Soft cotton, pre-washed.</div>
+          <a href="#contact" class="btn">Contact us</a>
+        </article>
+
+        <article class="product">
+          <div class="prod-img">Hoodie</div>
+          <div class="prod-name">Cozy Hoodie</div>
+          <div class="prod-price">$45.00</div>
+          <div style="font-size:13px;color:var(--muted)">Warm fleece lining, oversized cut.</div>
+          <a href="#contact" class="btn">More details</a>
+        </article>
+      </div>
+
+      <h3 style="margin-top:18px">Size / Price Table</h3>
+      <div style="margin-top:10px">
+        <table>
+          <thead>
+            <tr><th>Item</th><th>Size</th><th>Price</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Pink Linen Shirt</td><td>S / M / L</td><td>$24</td></tr>
+            <tr><td>Pastel Summer Dress</td><td>S / M / L</td><td>$38</td></tr>
+            <tr><td>Comfy Tee</td><td>S / M / L / XL</td><td>$16</td></tr>
+            <tr><td>Cozy Hoodie</td><td>M / L / XL</td><td>$45</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2 style="margin:0 0 12px">About Biya collection</h2>
+      <img src="c:\Users\Bano Qabil\Downloads\OneDrive\Desktop\pics\240507-how-to-clean-clothes-vl-main-17f799.jpg"
+      <div class="grid-2">
+        <div>
+          <p style="margin:0 0 12px;color:var(--muted)">Biya collection is a small collection focused on comfortable everyday clothes. We prefer clean designs and soft colors. No complicated checkout — contact us and we'll handle orders manually.</p>
+          <p style="margin:0;color:var(--muted)">Made with care ☀️</p>
+        </div>
+        <div>
+          <h4 style="margin-top:0">Quick details</h4>
+          <ul style="margin:8px 0 0 16px;color:var(--muted)">
+            <li>Materials: Cotton & linen</li>
+            <li>Shipping: Worldwide</li>
+            <li>Returns: 14 days</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 style="margin:0 0 12px">Contact / Order Form</h2>
+      <p style="margin:0 0 12px;color:var(--muted)">Fill this basic form and we will reply by email (this is a static HTML form — to actually submit you'll need to add a backend or mailto action).</p>
+
+      <form action="mailto:example@sunnythreads.example" method="post" enctype="text/plain">
+        <label for="name">Full name</label>
+        <input id="name" name="name" type="text" placeholder="Your name" required />
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="you@example.com" required />
+
+        <label>Gender</label>
+        <div class="radio-row">
+          <label><input type="radio" name="gender" value="female" /> Female</label>
+          <label><input type="radio" name="gender" value="male" /> Male</label>
+          <label><input type="radio" name="gender" value="other" /> Other</label>
+        </div>
+
+        <label for="product">Interested in</label>
+        <select id="product" name="product">
+          <option>Pink Linen Shirt</option>
+          <option>Pastel Summer Dress</option>
+          <option>Comfy Tee</option>
+          <option>Cozy Hoodie</option>
+        </select>
+
+        <label for="message">Message / Size / Questions</label>
+        <textarea id="message" name="message" rows="4" placeholder="Tell us what you want..."></textarea>
+
+        <div style="display:flex;gap:10px;align-items:center;margin-top:6px">
+          <button class="btn" type="submit">Send ✉️</button>
+          <button type="reset" style="padding:10px;border-radius:10px;border:1px solid rgba(0,0,0,0.06);background:white;cursor:pointer">Reset</button>
+      
+        
+        </div>
+      </form>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <div>© <strong>Biya collection</strong> — Simple clothes. Made with care. 😊</div>
+        <div style="color:var(--muted)">Contact: example@Biya collection.example</div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
